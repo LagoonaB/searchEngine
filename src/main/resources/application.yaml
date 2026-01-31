@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    username: root
+    password: 1111
+    url: jdbc:mysql://localhost:3306/search_engine?useSSL=false&requireSSL=false&allowPublicKeyRetrieval=true
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+
+indexing:
+  user-agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+  timeouts-ms: 50000
+  max-pages: 1000
+  min-delay-ms: 300
+  max-delay-ms: 700
+  parallelism: 4
+
+  crawler-parallelism: 3
+  queue-capacity: 1000
+  batch-size: 50
+  writer-max-wait-ms: 300
+  max-depth: 50
+
+indexing-settings:
+  sites:
+    - url: https://www.svetlovka.ru/
+      name: Svetlovka
+    - url: https://dombulgakova.ru/
+      name: DomBulgakova
+    - url: https://www.playback.ru
+      name: PlayBack
+
+logging:
+  level:
+    searchengine.indexing.crawl: DEBUG
+    searchengine.indexing.http: DEBUG
